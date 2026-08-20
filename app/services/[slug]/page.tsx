@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { allProjects } from "@/components/data";
 
 const serviceData = {
   development: {
@@ -66,57 +67,6 @@ const serviceData = {
   },
 };
 
-const allProjects = [
-  {
-    id: 1,
-    title: "E-Commerce Platform",
-    category: "development",
-    image: "/web1.png",
-  },
-  {
-    id: 2,
-    title: "Modern Brand Identity",
-    category: "design",
-    image: "/design1.png",
-  },
-  {
-    id: 3,
-    title: "Portrait Shoot",
-    category: "photography",
-    image: "/efe1.jpeg",
-  },
-  {
-    id: 4,
-    title: "Landing Page",
-    category: "development",
-    image: "/web2.png",
-  },
-  {
-    id: 5,
-    title: "Portrait Shoot",
-    category: "photography",
-    image: "/efe2.jpeg",
-  },
-  {
-    id: 6,
-    title: "Met Gala Coverage",
-    category: "photography",
-    image: "/photo-1.jpg",
-  },
-  {
-    id: 7,
-    title: "Product Series",
-    category: "photography",
-    image: "/photo-1.jpg",
-  },
-  {
-    id: 8,
-    title: "Studio Portraits",
-    category: "photography",
-    image: "/photo-1.jpg",
-  },
-];
-
 const ServicePage = () => {
   const params = useParams();
   const slug = params.slug as keyof typeof serviceData;
@@ -171,56 +121,128 @@ const ServicePage = () => {
       {/* 2. Main Content Area */}
       {isPhotography ? (
         <section className="py-24 container mx-auto px-4 md:px-6">
-          <div className="flex justify-between items-end mb-12">
-            <h2 className="text-3xl font-bold">The Gallery</h2>
-            <span className="text-brand-gray text-sm italic">
-              Shot on Full Frame Mirrorless
-            </span>
+          <div className="max-w-3xl mb-24">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">Photography</h2>
+            <p className="text-brand-gray text-xl leading-relaxed">
+              Specializing in event and personal photography where lighting and
+              mood tell the story that words can't capture.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[300px]">
-            <div className="md:col-span-2 md:row-span-2 bg-neutral-900 rounded-3xl border border-brand-border flex items-center justify-center italic text-brand-gray/20">
-              Featured Vertical
+          <div className="mb-24">
+            <div className="flex justify-between items-end mb-8">
+              <h3 className="text-2xl font-bold">The Philosophy</h3>
+              <span className="text-brand-gray text-sm italic">
+                Our Approach to the Craft
+              </span>
             </div>
-            <div className="bg-neutral-900 rounded-3xl border border-brand-border flex items-center justify-center italic text-brand-gray/20">
-              Action Shot
-            </div>
-            <div className="bg-neutral-900 rounded-3xl border border-brand-border flex items-center justify-center italic text-brand-gray/20">
-              Detail
-            </div>
-            <div className="md:col-span-1 bg-neutral-900 rounded-3xl border border-brand-border flex items-center justify-center italic text-brand-gray/20">
-              Portrait
-            </div>
-          </div>
 
-          {/* Gear Section */}
-          <div className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Camera />,
-                label: "Body",
-                detail: "Sony A7IV / Canon R5",
-              },
-              {
-                icon: <Focus />,
-                label: "Glass",
-                detail: "35mm & 85mm Prime G-Master",
-              },
-              {
-                icon: <LucideImage />,
-                label: "Post",
-                detail: "Lightroom & Capture One",
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="p-8 border border-brand-border/50 rounded-3xl bg-neutral-900/50 flex flex-col items-center text-center"
-              >
-                <div className="text-slate-500 mb-4">{item.icon}</div>
-                <h4 className="font-bold text-lg mb-1">{item.label}</h4>
-                <p className="text-brand-gray text-sm">{item.detail}</p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="p-8 bg-neutral-900/30 rounded-3xl border border-brand-border flex flex-col h-full">
+                <div className="h-12 w-12 rounded-full bg-brand-border/30 flex items-center justify-center mb-6 text-brand-accent font-bold">
+                  01
+                </div>
+                <h4 className="text-lg font-bold text-white mb-3">
+                  Chasing Light
+                </h4>
+                <p className="text-brand-gray text-sm leading-relaxed flex-grow">
+                  We use light to sculpt emotion. Whether utilizing natural sun
+                  flares or intentional shadows, lighting is the foundation of
+                  our cinematic aesthetic.
+                </p>
               </div>
-            ))}
+
+              <div className="p-8 bg-neutral-900/30 rounded-3xl border border-brand-border flex flex-col h-full">
+                <div className="h-12 w-12 rounded-full bg-brand-border/30 flex items-center justify-center mb-6 text-brand-accent font-bold">
+                  02
+                </div>
+                <h4 className="text-lg font-bold text-white mb-3">
+                  Unstaged Authenticity
+                </h4>
+                <p className="text-brand-gray text-sm leading-relaxed flex-grow">
+                  The best moments happen in the in-between. We prioritize
+                  candid, organic interactions over stiff poses, ensuring your
+                  final gallery feels genuine and alive.
+                </p>
+              </div>
+
+              <div className="p-8 bg-neutral-900/30 rounded-3xl border border-brand-border flex flex-col h-full">
+                <div className="h-12 w-12 rounded-full bg-brand-border/30 flex items-center justify-center mb-6 text-brand-accent font-bold">
+                  03
+                </div>
+                <h4 className="text-lg font-bold text-white mb-3">
+                  Intentional Mood
+                </h4>
+                <p className="text-brand-gray text-sm leading-relaxed flex-grow">
+                  Every project has a unique atmosphere. From the way we shoot
+                  to our meticulous color-grading process in post-production, we
+                  ensure the final aesthetic perfectly matches the narrative.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex justify-between items-end mb-8">
+              <h3 className="text-2xl font-bold">Areas of Focus</h3>
+              <span className="text-brand-gray text-sm italic">
+                Specialized Services
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="group p-8 md:p-10 bg-neutral-900/50 rounded-3xl border border-brand-border hover:bg-neutral-900 transition-colors duration-300">
+                <h4 className="text-2xl font-bold text-white mb-4">
+                  Event Coverage
+                </h4>
+                <p className="text-brand-gray mb-6 leading-relaxed">
+                  Documenting the energy, scale, and intimate details of live
+                  engagements. We operate seamlessly in the background to
+                  capture the true atmosphere of your events without disrupting
+                  the experience.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Corporate & Brand Activations
+                  </li>
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Private Celebrations
+                  </li>
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Documentary-Style Summaries
+                  </li>
+                </ul>
+              </div>
+
+              <div className="group p-8 md:p-10 bg-neutral-900/50 rounded-3xl border border-brand-border hover:bg-neutral-900 transition-colors duration-300">
+                <h4 className="text-2xl font-bold text-white mb-4">
+                  Personal & Portrait
+                </h4>
+                <p className="text-brand-gray mb-6 leading-relaxed">
+                  Creating striking visual identities for individuals. Whether
+                  for a professional rebrand, personal milestones, or creative
+                  expression, we build environments where you feel confident and
+                  authentic.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Lifestyle & Editorial Portraits
+                  </li>
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Professional Branding
+                  </li>
+                  <li className="flex items-center text-sm text-brand-gray">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-accent mr-3"></span>
+                    Creative Direction & Styling Support
+                  </li>
+                </ul>
+              </div>
+            </div>
           </div>
         </section>
       ) : (
@@ -270,12 +292,13 @@ const ServicePage = () => {
                 Recent work delivered in {content.title}.
               </p>
             </div>
-            <Link
+            {/* Remove the comment below if you want to add a link to view all projects in the future. */}
+            {/* <Link
               href="/portfolio"
               className="text-brand-accent hover:underline font-medium"
             >
               View all projects
-            </Link>
+            </Link> */}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">

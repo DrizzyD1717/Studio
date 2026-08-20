@@ -14,14 +14,18 @@ const Footer: React.FC = () => {
     ],
     company: [
       { name: "About Us", href: "/about" },
-      { name: "Portfolio", href: "/portfolio" },
+      // { name: "Portfolio", href: "/portfolio" },
       { name: "Contact", href: "/contact" },
     ],
     social: [
       { name: "Instagram", icon: <Instagram size={18} />, href: "#" },
       { name: "X (Twitter)", icon: <Twitter size={18} />, href: "#" },
       { name: "LinkedIn", icon: <Linkedin size={18} />, href: "#" },
-      { name: "GitHub", icon: <Github size={18} />, href: "#" },
+      {
+        name: "GitHub",
+        icon: <Github size={18} />,
+        href: "https://github.com/DrizzyD1717",
+      },
     ],
   };
 
@@ -92,11 +96,11 @@ const Footer: React.FC = () => {
               Have a project in mind?
             </p>
             <Link
-              href="mailto:hello@yourstudio.com"
+              href="mailto:aureooweb@gmail.com"
               className="inline-flex items-center gap-2 text-brand-accent font-bold hover:gap-3 transition-all"
             >
               <Mail size={18} />
-              hello@yourstudio.com
+              aureooweb@gmail.com
             </Link>
           </div>
         </div>

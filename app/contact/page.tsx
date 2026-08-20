@@ -87,7 +87,7 @@ const ContactPage = () => {
               </div>
               <div>
                 <h4 className="text-xl font-bold mb-1">Email Me</h4>
-                <p className="text-brand-gray">hello@yourstudio.com</p>
+                <p className="text-brand-gray">aureooweb@gmail.com</p>
               </div>
             </div>
 

@@ -90,11 +90,11 @@ const Hero = () => {
               Start a Project
             </button>
           </Link>
-          <Link href="/portfolio">
+          {/* <Link href="/portfolio">
             <button className="h-14 px-10 rounded-full border border-brand-border bg-transparent text-brand-white font-bold hover:bg-brand-white/5 hover:border-brand-gray transition-all duration-300">
               View Portfolio
             </button>
-          </Link>
+          </Link> */}
         </motion.div>
 
         {/* Visual Preview / Showcase Placeholder */}
@@ -112,8 +112,8 @@ const Hero = () => {
             </div>
           </div> */}
           <Image
-            src="/hero1.png"
-            alt="Featured Work"
+            src="/hero100.jpeg"
+            alt="Hero Image"
             width={1200}
             height={900}
             className="rounded-2xl border border-brand-border shadow-[0_0_50px_-12px_rgba(99,102,241,0.2)]"
