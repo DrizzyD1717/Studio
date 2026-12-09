@@ -17,15 +17,19 @@ const ContactPage = () => {
   const [isPending, setIsPending] = useState(false);
   const [isSent, setIsSent] = useState(false);
 
-  async function handleSubmit(formData: FormData) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
     setIsPending(true);
+
+    const formData = new FormData(e.currentTarget);
     const result = await sendEmail(formData);
+
     setIsPending(false);
 
     if (result.success) {
       setIsSent(true);
     } else {
-      alert("Something went wrong. Please try again.");
+      alert(result.error || "Something went wrong. Please try again.");
     }
   }
 
@@ -97,7 +101,7 @@ const ContactPage = () => {
               </div>
               <div>
                 <h4 className="text-xl font-bold mb-1">Socials</h4>
-                <p className="text-brand-gray">@yourstudio_creative</p>
+                <p className="text-brand-gray">@aureoo</p>
               </div>
             </div>
 
@@ -114,7 +118,7 @@ const ContactPage = () => {
 
           {/* Right Side: Form */}
           <motion.form
-            action={handleSubmit} // Trigger our server action
+            onSubmit={handleSubmit}
             className="bg-brand-border/20 p-8 md:p-12 rounded-[2rem] border border-brand-border"
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
