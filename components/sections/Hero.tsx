@@ -112,10 +112,11 @@ const Hero = () => {
             </div>
           </div> */}
           <Image
-            src="/hero100.jpeg"
+            loading="eager"
+            src="/aureoo-home.jpeg"
             alt="Hero Image"
-            width={1200}
-            height={900}
+            width={900}
+            height={700}
             className="rounded-2xl border border-brand-border shadow-[0_0_50px_-12px_rgba(99,102,241,0.2)]"
           />
         </motion.div>
