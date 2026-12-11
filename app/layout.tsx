@@ -4,40 +4,47 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aureoo.vercel.app/"), // Replace with your actual domain
+  metadataBase: new URL("https://aureoo.com.ng"),
   title: {
-    default: "STUDIO | Web, Design & Photography Collective",
-    template: "%s | STUDIO", // This automatically adds "| STUDIO" to every sub-page title
+    default: "Aureoo — Crafting Digital Experiences & Visuals",
+    template: "%s | Aureoo",
   },
   description:
-    "A multi-disciplinary creative studio specializing in high-performance Web Development, Brand Design, and Professional Photography.",
-  icons: { icon: "/overall.png" },
+    "A multi-disciplinary studio specializing in high-performance Web Development, Photography, and Video Editing.",
   openGraph: {
-    title: "STUDIO Collective",
-    description: "Expert digital experiences and visual storytelling.",
-    url: "https://aureoo.vercel.app/",
-    siteName: "STUDIO",
-    // locale: "en_US",
     type: "website",
+    locale: "en_NG",
+    url: "https://aureoo.com.ng",
+    siteName: "Aureoo",
+    title: "Aureoo — Crafting Digital Experiences & Visuals",
+    description:
+      "A multi-disciplinary studio specializing in high-performance Web Development, Photography, and Video Editing.",
     images: [
       {
-        url: "/overall.png", // Create a 1200x630px image in your /public folder
+        url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "STUDIO Creative Services",
+        alt: "Aureoo — Web Development, Photography & Video Editing",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "STUDIO Collective",
-    description: "Web Development, Brand Design, and Photography.",
-    images: ["/overall.png"],
+    title: "Aureoo — Crafting Digital Experiences & Visuals",
+    description:
+      "A multi-disciplinary studio specializing in high-performance Web Development, Photography, and Video Editing.",
+    images: ["/og-image.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
+  manifest: "/site.webmanifest",
 };
 
 export default function RootLayout({
